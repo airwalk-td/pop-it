@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pop-It MultiplikationsSpiel</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <h1>🎯 Pop-It MultiplikationsSpiel 🎯</h1>
+    
+    <div class="game-container">
+        <div class="mode-panel" id="guessModePanel">
+            <h3>🔢 Zahlenraten-Spiel</h3>
+            <p>Erreiche genau die Zielsumme durch Drücken der Felder!</p>
+            <div class="target-display">Zielsumme: <span id="targetSum">-</span></div>
+            <p>Aktuelle Summe: <strong id="currentSum">0</strong></p>
+            <div class="feedback" id="guessFeedback"></div>
+            <button class="btn-mode" onclick="newGuessGame()">Neue Zielsumme</button>
+        </div>
+        
+        <div class="mode-panel" id="quizModePanel">
+            <h3>❓ Multiplikations-Quiz</h3>
+            <div class="quiz-question" id="quizQuestion">Lade das Quiz...</div>
+            <input type="number" class="quiz-input" id="quizAnswer" placeholder="Antwort">
+            <button class="btn-mode" onclick="checkQuizAnswer()">Prüfen</button>
+            <button class="btn-mode" onclick="newQuizQuestion()" style="margin-left: 10px;">Neue Frage</button>
+            <div class="feedback" id="quizFeedback"></div>
+        </div>
+        
+        <div class="popit-grid" id="popitGrid"></div>
+        
+        <div class="stats-panel">
+            <div class="stat-box">
+                <div class="label">Summe</div>
+                <div class="value" id="sumValue">0</div>
+            </div>
+            <div class="stat-box">
+                <div class="label">Produkt</div>
+                <div class="value" id="productValue">1</div>
+            </div>
+            <div class="stat-box">
+                <div class="label">Quersumme</div>
+                <div class="value" id="digitSumValue">0</div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button class="btn-reset" onclick="resetAll()">🔄 Zurücksetzen</button>
+            <button class="btn-mode" id="guessModeBtn" onclick="toggleMode('guess')">🔢 Zahlenraten</button>
+            <button class="btn-mode" id="quizModeBtn" onclick="toggleMode('quiz')">❓ Quiz</button>
+        </div>
+    </div>
+    
+    <script src="js/game.js"></script>
+</body>
+</html>
