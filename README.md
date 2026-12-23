@@ -1,2 +1,2 @@
-# popit
-pop it with numbers
+# pop-it
+colorful pop it with numbers
