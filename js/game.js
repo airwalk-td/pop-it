@@ -8,20 +8,43 @@ function initAudio() {
 
 function playPlop(frequency = 800) {
     initAudio();
+    const now = audioContext.currentTime;
+    const startFrequency = Math.max(180, Math.min(frequency, 1200));
+    const endFrequency = Math.max(80, startFrequency * 0.18);
     const oscillator = audioContext.createOscillator();
     const gainNode = audioContext.createGain();
-    
+
+    oscillator.type = 'sine';
+    oscillator.frequency.setValueAtTime(startFrequency, now);
+    oscillator.frequency.exponentialRampToValueAtTime(endFrequency, now + 0.09);
+    gainNode.gain.setValueAtTime(0.0001, now);
+    gainNode.gain.exponentialRampToValueAtTime(0.6, now + 0.006);
+    gainNode.gain.exponentialRampToValueAtTime(0.0001, now + 0.12);
     oscillator.connect(gainNode);
     gainNode.connect(audioContext.destination);
-    
-    oscillator.frequency.setValueAtTime(frequency, audioContext.currentTime);
-    oscillator.frequency.exponentialRampToValueAtTime(frequency / 2, audioContext.currentTime + 0.1);
-    
-    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
-    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.15);
-    
-    oscillator.start(audioContext.currentTime);
-    oscillator.stop(audioContext.currentTime + 0.15);
+    oscillator.start(now);
+    oscillator.stop(now + 0.13);
+
+    const sampleCount = Math.floor(audioContext.sampleRate * 0.035);
+    const buffer = audioContext.createBuffer(1, sampleCount, audioContext.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < sampleCount; i++) {
+        data[i] = (Math.random() * 2 - 1) * (1 - i / sampleCount);
+    }
+    const noise = audioContext.createBufferSource();
+    const filter = audioContext.createBiquadFilter();
+    const noiseGain = audioContext.createGain();
+    noise.buffer = buffer;
+    filter.type = 'bandpass';
+    filter.frequency.setValueAtTime(1800, now);
+    filter.Q.setValueAtTime(0.7, now);
+    noiseGain.gain.setValueAtTime(0.18, now);
+    noiseGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+    noise.connect(filter);
+    filter.connect(noiseGain);
+    noiseGain.connect(audioContext.destination);
+    noise.start(now);
+    noise.stop(now + 0.04);
 }
 
 // Spielzustand
