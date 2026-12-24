@@ -104,6 +104,10 @@ function toggleCell(row, col) {
         cell.element.classList.remove('up');
         cell.element.classList.add('down');
         playPlop(800 + row * 50 + col * 30);
+        if (currentMode === 'quiz') {
+            document.getElementById('quizAnswer').value = cell.value;
+            checkQuizAnswer();
+        }
     } else {
         cell.element.classList.remove('down');
         cell.element.classList.add('up');
