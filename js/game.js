@@ -118,32 +118,44 @@ function toggleCell(row, col) {
     checkGuessMode();
 }
 
+function formatProduct(product) {
+    const digits = product.toString();
+    if (digits.length <= 6) {
+        return digits;
+    }
+    const exponent = digits.length - 1;
+    const fraction = digits.slice(1, 4).replace(/0+$/, '');
+    const mantissa = fraction ? `${digits[0]},${fraction}` : digits[0];
+    return `${mantissa} · 10^${exponent}`;
+}
+
 function updateStats() {
     let sum = 0;
-    let product = 1;
-    let hasPressed = false;
-    
+    let product = 1n;
+
     for (let row = 1; row < 10; row++) {
         for (let col = 1; col < 10; col++) {
             const cell = gridState[row][col];
             if (cell.pressed) {
                 sum += cell.value;
-                product *= cell.value;
-                hasPressed = true;
+                product *= BigInt(cell.value);
             }
         }
     }
-    
+
     // Quersumme der Summe
     let digitSum = 0;
     if (sum > 0) {
         digitSum = sum.toString().split('').reduce((acc, d) => acc + parseInt(d), 0);
     }
-    
+
     document.getElementById('sumValue').textContent = sum;
-    document.getElementById('productValue').textContent = hasPressed ? product : 1;
+    const productElement = document.getElementById('productValue');
+    const productDigits = product.toString();
+    productElement.textContent = formatProduct(product);
+    productElement.title = productDigits.length > 6 ? productDigits : '';
     document.getElementById('digitSumValue').textContent = digitSum;
-    
+
     if (currentMode === 'guess') {
         document.getElementById('currentSum').textContent = sum;
     }
