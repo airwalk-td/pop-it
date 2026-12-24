@@ -1,5 +1,7 @@
 # Pop-It
 
+🎄Merry Xmas
+
 Interaktives Pop-It-Spiel mit einer Multiplikationstabelle. Die Felder können angeklickt und mit akustischem Feedback betätigt werden.
 
 ## Funktionen
